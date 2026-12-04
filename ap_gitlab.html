@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portefeuille de Compétences Professionnelles</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+</head>
+
+<!-- Modale image -->
+<div id="imageModal" class="modal">
+    <div class="modal-background" onclick="closeModal()"></div>
+    <div class="modal-content">
+        <img id="modalImage" src="" alt="Image agrandie">
+    </div>
+    <button class="modal-close is-large" aria-label="close" onclick="closeModal()"></button>
+</div>
+
+<!-- Modale markdown -->
+<div id="markdownModal" class="modal markdown-body">
+    <div class="modal-background" onclick="closeMarkdownModal()"></div>
+    <div class="modal-content">
+        <div id="markdownContent"></div>
+    </div>
+    <button class="modal-close is-large" aria-label="close" onclick="closeMarkdownModal()"></button>
+</div>
+
+<body class="has-background-grey-darker is-flex is-flex-direction-column" style="min-height: 100vh;">
+
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarBasicExample" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="./index.html">
+                    Présentation
+                </a>
+                <a class="navbar-item" href="./bts.html">
+                    BTS SIO
+                </a>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <p class="navbar-link">
+                        Réalisations BTS
+                    </p>
+                    <div class="navbar-dropdown">
+                      <a class="navbar-item" href="./generateur_donnees.html">
+                        Générateur de données - Python POO
+                      </a>
+                      <a class="navbar-item" href="./developpement_infra_web.html">
+                        Développement d'infrastructure Web - HTML, CSS, PHP, MySQL
+                      </a>
+                      <a class="navbar-item" href="./ap_gitlab.html">
+                        Serveur GitLab &amp; gitlab-admin - AP
+                      </a>
+                  </div>
+                </div>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <p class="navbar-link">
+                        Réalisations Perso
+                    </p>
+                    <div class="navbar-dropdown">
+                        <a class="navbar-item" href="">
+                            [...]
+                        </a>
+                    </div>
+                </div>
+                <a class="navbar-item" href="./stage.html">
+                    Stage
+                </a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item">
+                    <div class="buttons">
+                        <a class="button is-danger" href="./CV-MaeligPL.pdf" download>
+                            <strong>Télécharger mon CV</strong>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content is-flex-grow-1">
+        <header>
+            <h1 class="has-text-centered pt-6">AP : Serveur GitLab &amp; application gitlab-admin</h1>
+            <p class="has-text-centered pb-5"><strong>Ferme de serveurs VMware - GitLab CE 18.4 - API REST - Travail en équipe de 3</strong></p>
+        </header>
+
+        <!-- Partie 1 : Contexte, environnement et organisation -->
+        <div class="box ml-5 mr-5 has-background-grey-dark mb-6">
+            <h2 class="has-text-centered">1. Contexte, environnement et organisation</h2>
+            <div class="is-flex is-flex-direction-row is-gap-2 mt-4">
+                <div class="box mb-1">
+                    <h3>Contexte</h3>
+                    <p>Dans le cadre d'un atelier professionnel, nous étions <strong>trois étudiants</strong> chargés de mettre en place un <strong>serveur GitLab de recette</strong> sur la ferme de serveurs du lycée, puis de développer une <strong>application web d'administration</strong> (gitlab-admin) destinée aux administrateurs d'un serveur GitLab. L'objectif est de pallier les <strong>opérations unitaires et fastidieuses</strong> de l'interface native de GitLab : en fin d'année scolaire, les interventions portent souvent sur <strong>plusieurs projets, utilisateurs ou groupes à la fois</strong>. L'application s'appuie donc sur l'<strong>API REST v4</strong> de GitLab pour sélectionner rapidement des ressources et appliquer une même action à l'ensemble d'une sélection.</p>
+                    <figure class="image-container">
+                        <img src="./images/gitlab_logo.png" alt="Logo de GitLab" class="stage-image">
+                        <figcaption>Logo de GitLab</figcaption>
+                    </figure>
+                </div>
+                <div>
+                    <div class="box mb-1">
+                        <h3>Outils et ressources utilisés</h3>
+                        <ul>
+                            <li>La suite <strong>VMware vSphere</strong></li>
+                            <li>Un modèle de VM <strong>us24_init_ssh</strong> sous <strong>Ubuntu Server 24</strong></li>
+                            <li><strong>GitLab v18</strong></li>
+                            <li>Un <strong>jeu d'essai</strong> : sauvegarde <code>.tar</code> (10 utilisateurs, 3 groupes, 2 à 3 projets par utilisateur)</li>
+                            <li><strong>MobaXterm</strong></li>
+                            <li>Le bundler <strong>Vite</strong>, <strong>Bootstrap</strong> et <strong>JavaScript</strong></li>
+                            <li>La <strong>documentation de l'API REST GitLab v4</strong></li>
+                        </ul>
+                    </div>
+                    <div class="box mb-1 mt-4">
+                        <h3>Répartition au sein de l'équipe</h3>
+                        <p>Chacun des trois membres a réalisé <strong>sa propre machine virtuelle</strong> avec son instance GitLab 18, sur laquelle il a développé son application. De mon côté, je me suis plus particulièrement chargé de :</p>
+                        <ul>
+                            <li>L'<strong>installation et la prise en main de Vite</strong>, avec la <strong>réalisation de la structure attendu du projet</strong> destinée à mes deux camarades</li>
+                            <li>Le développement de la page <strong>Groupes</strong> de l'application</li>
+                            <li>Le <strong>thème clair / sombre</strong> dans la page <strong>Paramètres</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Partie 2 : Mise en place du serveur GitLab -->
+        <div class="box ml-5 mr-5 has-background-grey-dark mb-6">
+            <h2 class="has-text-centered">2. Mise en place du serveur GitLab</h2>
+            <div class="is-flex is-flex-direction-row is-gap-2 mt-4">
+                <div id="maxWidthDiv" class="box mb-1">
+                    <h3>Création et configuration de la VM</h3>
+                    <pre class="box has-background-warning-light has-text-black">
+Accès vSphere → inventaire CD1/VM-ELEVES/Modeles
+Clonage du modèle us24_init_ssh (Ubuntu Server 24)
+Nom de la VM : PoupotLabanvoie_Gitlab18
+Emplacement : VM_ELEVES/SIO2_2627/SLAM
+RAM : 4 Go - Réseau : accès par pont
+                    </pre>
+                    <p>La VM a été créée à partir d'un <strong>modèle</strong> de la ferme vSphere. Après ajustement des ressources alouées, la configuration IP a été passée en <strong>statique</strong> sur l'interface <code>ens160</code> pour rendre le serveur joignable depuis les postes du réseau SIO.</p>
+                </div>
+                <div class="box mb-1">
+                    <h3>Installation de GitLab et restauration d'un jeu d'essai</h3>
+                    <p>Le paquet <code>gitlab-ce</code> n'étant pas présent dans les dépôts par défaut, il a fallu <strong>ajouter le dépôt officiel de GitLab</strong> avant d'installer la <strong>version 18.4.1</strong>, imposée par la version du jeu d'essai à restaurer. L'URL externe d'accès a été déclarée dans <code>/etc/gitlab/gitlab.rb</code>. La restauration du jeu d'essai (10 utilisateurs, 3 groupes, projets associés) a nécessité de <strong>placer la sauvegarde dans <code>/var/opt/gitlab/backups</code></strong> avec les bons propriétaires (<code>git:git</code>), de <strong>restaurer <code>gitlab-secrets.json</code> avant la reconfiguration</strong>, puis d'arrêter <code>puma</code> et <code>sidekiq</code> le temps de l'opération. La vérification finale (<code>gitlab-rake gitlab:check</code> et parcours de l'interface web) a confirmé la présence des utilisateurs, groupes et projets.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Partie 3 : Développement de l'application gitlab-admin -->
+        <div class="box ml-5 mr-5 has-background-grey-dark mb-6">
+            <h2 class="has-text-centered">3. Développement de l'application gitlab-admin</h2>
+            <div class="is-flex is-flex-direction-column is-gap-2 mt-4">
+                <div class="is-flex is-flex-direction-row is-gap-2">
+                    <div id="maxWidthDiv" class="box mb-1">
+                        <h3>Architecture et organisation du code</h3>
+                        <p>L'application repose sur le bundler <strong>Vite</strong>, qui apporte la <strong>gestion des variables d'environnement</strong> (URL de l'API et jeton d'accès), la <strong>gestion multi-pages</strong> (une page par ressource, déclarées dans <code>vite.config.js</code>) et l'intégration de <strong>Bootstrap en tant que module npm</strong>, indépendamment des CDN.</p>
+                        <pre class="box has-background-warning-light has-text-black">
+www/src/
+├── http.js        ← fonctions génériques vers l'API
+├── utils.js       ← fonctions utilitaires
+├── groups/
+│   ├── groupsApi.js         ← endpoints (list, remove...)
+│   ├── groupsController.js  ← événements + appels API
+│   └── groupsView.js        ← rendu DOM
+└── parameters/
+    └── parametersController.js
+                        </pre>
+                        <p>Chaque ressource suit un découpage en <strong>trois modules</strong> : la <strong>View</strong> ne connaît ni l'API ni le contrôleur, le <strong>Controller</strong> connaît son API et sa View, et l'<strong>Api</strong> ne dépend que de <code>http.js</code>. Cette séparation des responsabilités rend le code <strong>homogène et maintenable</strong> d'une page à l'autre.</p>
+                    </div>
+                    <div class="box mb-1">
+                        <h3>Cahier des charges fonctionnel</h3>
+                        <pre class="box has-background-success has-text-black">
+Projets : liste triée par date de création,
+id, nom complet, visibilité, URL
+→ Supprimer / changer la visibilité (multi-sélection)
+
+Utilisateurs : liste triée par nom, état,
+dernière connexion, limite de projets
+→ Bloquer / débloquer, changer la limite
+
+Groupes : liste triée par nom, description,
+visibilité, rôle de création de projet
+→ Supprimer, changer le rôle requis
+
+Paramètres : URL de l'API + jeton d'accès
+(Pas de consultation page par page : liste complète)
+                        </pre>
+                        <p>L'<strong>authentification</strong> auprès de l'API se fait via un <strong>jeton d'accès</strong> (<code>PRIVATE-TOKEN</code>) généré par l'administrateur dans son profil GitLab.</p>
+                    </div>
+                </div>
+                <div class="is-flex is-flex-direction-row is-gap-2">
+                    <div class="box mb-1">
+                        <h3>Mes réalisations : documentation Vite, page Groupes, thème clair / sombre</h3>
+                        <p>J'ai rédigé la <strong>documentation d'installation et de prise en main de Vite</strong> (initialisation du projet, configuration du multi-pages dans <code>vite.config.js</code>, import de Bootstrap et de <code>bootstrap-icons</code>, gestion du fichier <code>.env</code>), qui a servi de <strong>référence commune à l'équipe</strong> pour démarrer le développement.</p>
+                        <p>Sur la page <strong>Groupes</strong>, j'ai implémenté la <strong>récupération de la liste des groupes</strong> via un appel à l'API (<code>GET /api/v4/groups</code>) déclenché par le bouton « Charger groupes », avec un sélecteur de <strong>nombre de lignes affichées</strong> (5, 10, 15 ou la totalité via le paramètre <code>per_page</code>). Le JSON renvoyé est mis en forme dans un tableau : id, nom, date de création, description, visibilité et <strong>rôle nécessaire à la création d'un projet</strong> (<code>project_creation_level</code>), avec une <strong>case à cocher</strong> par ligne pour la sélection multiple.</p>
+                        <p>Deux <strong>actions groupées</strong> opèrent sur les groupes sélectionnés : la <strong>suppression</strong> (<code>DELETE /api/v4/groups/:id</code> après une boîte de dialogue de confirmation, qui <strong>planifie la suppression</strong> - l'état est alors affiché dans le tableau grâce au champ <code>marked_for_deletion_on</code> renvoyé par l'API) et le <strong>changement du rôle de création de projet</strong> via un menu déroulant (Personne, Mainteneur, Développeur) suivi d'une requête <code>PUT</code> sur chaque groupe sélectionné. La liste est <strong>rechargée automatiquement</strong> après chaque action.</p>
+                        <p>Sur la page <strong>Paramètres</strong>, j'ai développé le <strong>thème clair / sombre</strong> : un bouton bascule l'attribut <code>data-bs-theme</code> de Bootstrap, l'état est <strong>persisté dans le stockage local</strong> du navigateur et réappliqué au chargement de chaque page par la fonction <code>chargerTheme()</code>. Un bug est apparu lorsque ce code figurait dans le contrôleur de la page Paramètres : la fonction <code>initApp()</code> s'exécutait <strong>sur toutes les pages</strong> et provoquait une erreur en console en tentant de sélectionner le bouton, absent hors de cette page. La correction a consisté à <strong>extraire <code>chargerTheme()</code> dans le module utilitaire <code>utils.js</code></strong>, importé par chaque contrôleur, ce qui respecte au passage l'architecture en modules du projet.</p>
+                    </div>
+                    <div class="box mb-1">
+                        <h3>Communication avec l'API GitLab</h3>
+                        <p>Tous les échanges passent par le module générique <code>http.js</code>, qui prépare les entêtes (<code>Accept</code>, <code>Content-Type</code>, <code>PRIVATE-TOKEN</code>) à partir de l'URL de l'API et du jeton d'accès, sérialise le corps des requêtes en JSON et convertit les réponses. Le schéma ci-dessous illustre le flux mis en place sur la <strong>page Groupes</strong> : lecture de la liste, suppression planifiée et changement du rôle de création de projet.</p>
+                        <!-- Bouton pour afficher/masquer le diagramme -->
+                        <div class="has-text-centered mt-4">
+                            <button id="toggleSchemaBtn" class="button is-small is-info stage-link-content">
+                                📄 Voir le diagramme de séquence
+                            </button>
+                            <figcaption>Échanges entre la page Groupes et l'API GitLab v4</figcaption>
+                        </div>
+
+                        <!-- Conteneur pour le diagramme Mermaid (caché par défaut) -->
+                        <div id="mermaidContainer" class="mermaid-container" style="display: none; margin-top: 1rem;">
+                            <div class="mermaid">
+                                sequenceDiagram
+                                participant C as Page Groupes (Vanilla JS)
+                                participant H as http.js (PRIVATE-TOKEN)
+                                participant G as Serveur GitLab (API REST v4)
+
+                                C->>H: retrieveGroups(per_page)
+                                H->>G: GET /api/v4/groups?per_page=N
+                                G-->>H: 200 OK + JSON (liste des groupes)
+                                H-->>C: Objet JSON
+                                C->>H: deleteGroup(id)
+                                H->>G: DELETE /api/v4/groups/:id
+                                G-->>C: Suppression planifiée (marked_for_deletion_on)
+                                C->>H: changeProjectCreator(id, role)
+                                H->>G: PUT /api/v4/groups/:id (project_creation_level)
+                                G-->>C: 200 OK (rôle mis à jour)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bilan -->
+        <div class="is-flex is-justify-content-center pl-5 pr-5 is-gap-2 mt-6 mb-6">
+            <div class="box mb-1">
+                <h2>Compétences développées</h2>
+                <p>Cet atelier m'a permis de découvrir l'installation/maintenance de <strong>GitLab</strong>, y compris une <strong>restauration de sauvegarde</strong> avec ses prérequis. Côté développement, j'ai monté en compétences sur <strong>Vite</strong>, la consommation d'une <strong>API REST</strong> en JavaScript et l'<strong>architecture modulaire</strong> d'une application multi-pages.</p>
+            </div>
+            <div class="box mb-1">
+                <h2>Bilan</h2>
+                <p>En équipe de trois, nous avons livré une <strong>chaîne complète</strong> : une infrastructure (une VM GitLab par étudiant, alimentée par un jeu d'essai commun) et une application web d'administration capable d'agir <strong>en masse</strong> sur les projets, utilisateurs et groupes via l'API. Le travail a été <strong>clairement réparti</strong> tout en restant cohérent grâce à des choix d'architecture partagés.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer py-5">
+        <div class="content has-text-centered">
+            <p><strong>Maëlig POUPOT LABANVOIE - 2025/2026</strong></p>
+        </div>
+    </footer>
+
+    <!-- Scripts pour les modales -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown.min.css">
+
+    <script>
+        //fermer la modale Markdown
+        function closeMarkdownModal() {
+            const modal = document.getElementById("markdownModal");
+            modal.classList.remove("is-active");
+        }
+
+        //ouvrir la modale Markdown
+        async function openMarkdownModal(mdFilePath) {
+            const modal = document.getElementById("markdownModal");
+            const contentDiv = document.getElementById("markdownContent");
+
+            try {
+                console.log("Tentative de chargement de :", mdFilePath); // Debug
+                const response = await fetch(mdFilePath);
+                if (!response.ok) {
+                    throw new Error(`Fichier introuvable : ${mdFilePath} (${response.status})`);
+                }
+                const markdownText = await response.text();
+                contentDiv.innerHTML = marked.parse(markdownText);
+
+                // Ouvrir la modale
+                modal.classList.add("is-active");
+            } catch (error) {
+                console.error("Erreur :", error);
+                contentDiv.innerHTML = `<p style="color: white;">Erreur : ${error.message}</p>`;
+            }
+        }
+
+        //ouvrir la modale d'images
+        function openModal(imageSrc) {
+            const modal = document.getElementById("imageModal");
+            const modalImage = document.getElementById("modalImage");
+            modalImage.src = imageSrc;
+            modal.classList.add("is-active");
+        }
+
+        //fermer la modale d'images
+        function closeModal() {
+            const modal = document.getElementById("imageModal");
+            modal.classList.remove("is-active");
+        }
+
+        // listener pour les images
+        document.addEventListener("DOMContentLoaded", function() {
+            const images = document.querySelectorAll(".stage-image");
+            images.forEach(image => {
+                image.addEventListener("click", function() {
+                    openModal(this.src);
+                });
+            });
+        });
+
+        // Initialiser Mermaid
+        mermaid.initialize({
+            startOnLoad: false, // On ne génère pas automatiquement les diagrammes
+            theme: 'dark', // Thème sombre pour correspondre au design
+        });
+
+        document.getElementById('toggleSchemaBtn').addEventListener('click', function() {
+            const container = document.getElementById('mermaidContainer');
+            if (container.style.display === 'none') {
+                container.style.display = 'block';
+                this.textContent = '📄 Masquer le diagramme';
+                // Générer le diagramme Mermaid
+                mermaid.init(undefined, container.querySelector('.mermaid'));
+            } else {
+                container.style.display = 'none';
+                this.textContent = '📄 Voir le diagramme de séquence';
+            }
+        });
+    </script>
+</body>
+</html>
